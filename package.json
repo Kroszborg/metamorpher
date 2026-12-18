@@ -95,7 +95,7 @@
     "cmdk": "1.1.1",
     "codemirror": "6.0.2",
     "comlink": "4.4.2",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "drizzle-orm": "0.45.4",
     "fflate": "0.8.3",
     "gifenc": "1.0.3",
@@ -130,8 +130,8 @@
   "devDependencies": {
     "@electric-sql/pglite": "0.5.16",
     "@ffmpeg/core": "0.12.9",
-    "@serwist/cli": "9.5.13",
-    "@serwist/next": "9.5.13",
+    "@serwist/cli": "9.6.0",
+    "@serwist/next": "9.6.0",
     "@tailwindcss/postcss": "4.3.3",
     "@types/js-yaml": "4.0.9",
     "@types/markdown-it": "14.1.2",
@@ -144,9 +144,14 @@
     "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
-    "serwist": "9.5.13",
-    "shadcn": "4.21.1",
+    "serwist": "9.6.0",
+    "shadcn": "4.24.1",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3"
+  },
+  "overrides": {
+    "@serwist/next": {
+      "semver": "7.8.6"
+    }
   }
 }
