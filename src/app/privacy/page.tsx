@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { UsageStatsSwitch } from '@/components/analytics/usage-stats-switch';
 import { PageHeader } from '@/components/kit/page-header';
 import { Breadcrumb } from '@/components/layout/breadcrumb';
-import { ACCOUNTS_ENABLED, ANALYTICS_ENABLED } from '@/lib/account/flags';
+import { ACCOUNTS_ENABLED, STATS_ENABLED, VERCEL_ANALYTICS_ENABLED } from '@/lib/account/flags';
 import { SOURCE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           subtitle="Plainly: your files never leave your device. This page lists everything else, and it describes what the code actually does."
         />
 
-        {!ACCOUNTS_ENABLED && !ANALYTICS_ENABLED ? (
+        {!ACCOUNTS_ENABLED && !STATS_ENABLED ? (
           <div className="rounded-xl border bg-card p-4 text-sm/relaxed">
             <strong className="font-medium">This site currently runs without accounts and without usage statistics.</strong>{' '}
             <span className="text-muted-foreground">
@@ -101,9 +101,18 @@ export default function PrivacyPage() {
           </p>
           <p>
             Statistics are off automatically when your browser sends <strong>Do Not Track</strong> or{' '}
-            <strong>Global Privacy Control</strong>. You can also switch them off{ANALYTICS_ENABLED ? ' here or in the footer:' : ' in the footer.'}
+            <strong>Global Privacy Control</strong>. You can also switch them off{STATS_ENABLED ? ' here or in the footer:' : ' in the footer.'}
           </p>
-          {ANALYTICS_ENABLED ? (
+          {VERCEL_ANALYTICS_ENABLED ? (
+            <p>
+              <strong>Page views counted by our host.</strong> This site is hosted on Vercel and uses Vercel Web Analytics
+              to count page views. Its script is loaded from this site’s own address and reports the page path, the
+              referring site, and your browser, operating system, device class and country to Vercel. It sets no cookies
+              and keeps no identifier in your browser, and it never sees your files. It follows the same switch and the
+              same browser signals: when statistics are off, the script is not loaded.
+            </p>
+          ) : null}
+          {STATS_ENABLED ? (
             <div className="rounded-xl border bg-card p-4 text-foreground">
               <UsageStatsSwitch withHint />
             </div>
@@ -161,7 +170,7 @@ export default function PrivacyPage() {
           <p>
             The people who run this site can see the account list (email, name, dates, number of recorded runs) and the
             anonymous totals. They can disable or delete accounts and sign them out; they cannot sign in as you or read your
-            password. There are no ads, no third-party scripts and no data sales.
+            password. There are no ads, no advertising or tracking scripts and no data sales.
           </p>
           <p>
             Metamorpher is open source (AGPL-3.0), so all of this can be checked in{' '}

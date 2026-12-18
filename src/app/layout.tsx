@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Red_Hat_Display, Red_Hat_Mono, Red_Hat_Text } from 'next/font/google';
 import './globals.css';
+import { VercelAnalytics } from '@/components/analytics/vercel-analytics';
 import { BackgroundServices } from '@/components/background-services';
 import { AppShell } from '@/components/layout/shell';
 import { Providers } from '@/components/providers';
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </Providers>
         <ServiceWorker />
         <BackgroundServices />
+        <VercelAnalytics />
       </body>
     </html>
   );

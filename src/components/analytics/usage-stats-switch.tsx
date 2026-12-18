@@ -2,7 +2,7 @@
 
 import { useId } from 'react';
 import { Switch } from '@/components/ui/switch';
-import { ANALYTICS_ENABLED } from '@/lib/account/flags';
+import { STATS_ENABLED } from '@/lib/account/flags';
 import { setStatsSwitch, useStatsSwitch } from '@/lib/analytics/prefs';
 import { cn } from '@/lib/utils';
 
@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 export function UsageStatsSwitch({ className, withHint = false }: { className?: string; withHint?: boolean }) {
   const id = useId();
   const state = useStatsSwitch();
-  if (!ANALYTICS_ENABLED) return null;
+  if (!STATS_ENABLED) return null;
   const on = !!state && state.on && !state.blocked;
   return (
     <div className={cn('flex flex-col gap-1', className)}>
