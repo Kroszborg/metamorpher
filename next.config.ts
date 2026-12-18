@@ -13,7 +13,10 @@ export default function nextConfig(phase: string): NextConfig {
   const hasDb = backend && (dev || Boolean(env.DATABASE_URL));
   const accounts = hasDb && (dev || Boolean(env.BETTER_AUTH_SECRET));
   const mail = dev || Boolean(env.SMTP_USER && env.SMTP_PASS) || Boolean(env.RESEND_API_KEY && env.EMAIL_FROM);
-  const analytics = hasDb && !(env.ANALYTICS_DISABLED === '1' || env.ANALYTICS_DISABLED === 'true');
+  const statsOff = env.ANALYTICS_DISABLED === '1' || env.ANALYTICS_DISABLED === 'true';
+  const analytics = hasDb && !statsOff;
+  // Vercel Web Analytics only exists on Vercel; self-hosted builds never load it.
+  const vercelAnalytics = env.VERCEL === '1' && !statsOff;
 
   return {
     // `npm run build` runs `next build` twice around the service worker build
@@ -33,6 +36,7 @@ export default function nextConfig(phase: string): NextConfig {
       NEXT_PUBLIC_ACCOUNTS: accounts ? '1' : '',
       NEXT_PUBLIC_ACCOUNTS_MAIL: mail ? '1' : '',
       NEXT_PUBLIC_ANALYTICS: analytics ? '1' : '',
+      NEXT_PUBLIC_VERCEL_ANALYTICS: vercelAnalytics ? '1' : '',
     },
     // The development database (PGlite) ships its own wasm; load it from node_modules.
     serverExternalPackages: ['@electric-sql/pglite'],

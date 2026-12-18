@@ -36,11 +36,16 @@ export function setStatsSwitch(on: boolean): void {
   window.dispatchEvent(new Event(EVENT));
 }
 
-/** Whether this page may send anonymous usage statistics right now. */
-export function statsAllowed(): boolean {
-  if (!ANALYTICS_ENABLED || typeof window === 'undefined') return false;
+/** The visitor's side of the decision: not a bot, no browser opt-out, switch on. */
+export function visitorAllowsStats(): boolean {
+  if (typeof window === 'undefined') return false;
   if ((navigator as Navigator & { webdriver?: boolean }).webdriver) return false;
   return !browserOptedOut() && statsSwitchOn();
+}
+
+/** Whether this page may send anonymous usage statistics right now. */
+export function statsAllowed(): boolean {
+  return ANALYTICS_ENABLED && visitorAllowsStats();
 }
 
 function subscribe(fn: () => void) {
